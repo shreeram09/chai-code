@@ -25,7 +25,7 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 # Create FastAPI app
-app = FastAPI(title="Chai Code API", version="0.1.0")
+app = FastAPI(title="Chai Code API", version="0.1.0",swagger_ui_parameters={"useLocalAssets": True})
 
 # Register exception handlers
 app.add_exception_handler(APIException, api_exception_handler)
@@ -72,12 +72,7 @@ async def add_security_headers(request, call_next):
 
     # Content Security Policy - prevents XSS and injection attacks
     response.headers["Content-Security-Policy"] = (
-        "default-src 'self'; "
-        "script-src 'self' 'unsafe-inline' 'unsafe-eval'; "
-        "style-src 'self' 'unsafe-inline'; "
-        "img-src 'self' data: https:; "
-        "font-src 'self' data:; "
-        "connect-src 'self';"
+        "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob:;"
     )
 
     # Referrer policy - control information sent in Referer header
